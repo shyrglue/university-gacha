@@ -35,15 +35,6 @@ main{padding:38px 0 calc(var(--nav) + 40px + env(safe-area-inset-bottom))}
 .action.primary{color:#211738;background:#d5c5ff;border-color:#e0d3ff}
 .action:hover:not(:disabled){filter:brightness(1.12)}
 .action:disabled{opacity:.48}
-.hero-art{position:relative;isolation:isolate;min-height:265px;display:grid;place-items:center}
-.hero-art::before,.hero-art::after{content:"";position:absolute;inset:9% -6%;z-index:-2;transform:rotate(-13deg);border:1px solid #b4a1ed50;border-radius:50%}
-.hero-art::after{inset:19% -3%;transform:rotate(18deg);border-color:#b4a1ed33}
-.hero-art .star{position:absolute;right:1%;top:17%;color:var(--gold);font:28px Georgia,serif;text-shadow:0 0 22px #f9d691a0}
-.preview{position:absolute;width:clamp(114px,16vw,162px);aspect-ratio:0.72;display:grid;align-content:center;justify-items:center;gap:11px;padding:12px 8px;border-radius:14px;border:1px solid #b5a0ec;background:linear-gradient(151deg,#493865,#221d34 66%);box-shadow:0 14px 25px #100e20b8,inset 0 0 0 5px #15132257;transform:translate(-54%,-1%) rotate(-17deg)}
-.preview:last-child{transform:translate(56%,1%) rotate(17deg)}
-.preview.center{z-index:1;transform:translateY(-8%) rotate(-4deg);border-color:var(--gold);background:linear-gradient(151deg,#56405c,#2d223e 65%)}
-.preview small{position:absolute;top:12px;left:15px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.12em}
-.preview span{font-size:clamp(11px,2vw,15px);font-weight:760;text-align:center}
 .seal{display:grid;place-items:center;width:74%;aspect-ratio:1;position:relative;background:#faf8f4;border:1px solid #fff;border-radius:50%;overflow:hidden;padding:7%;color:#49376a}
 .seal img{width:100%;height:100%;object-fit:contain;min-width:0}
 .seal .seal-fallback{font:740 28px/1 Georgia,"Songti SC",serif}
@@ -112,15 +103,48 @@ main{padding-top:20px}
 .search{font-size:16px}
 .hero .actions{margin-top:15px}
 .hero h1{margin:7px 0}
-.hero-art{order:-1;min-height:225px;max-width:325px;width:100%;margin:auto}
-.preview{width:112px}
-.hero-art .star{right:8%}
 .grid{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .card,.card.back{min-height:137px}
 .card strong{font-size:12px}
 .card .meta{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:radial-gradient(ellipse at 50% 34%,#173c3b 0%,#111d24 42%,#10131c 76%);background-attachment:fixed}
+.hero{position:relative;display:flex;flex-direction:column;gap:0;padding:24px 15px 22px;text-align:center;min-height:0;background:none;border:0;overflow:visible}
+.hero h1{font-size:clamp(42px,8vw,72px);margin:5px 0 9px;color:#f9eac1}
+.hero .eyebrow,.hero .pool-toggle,.hero .actions{justify-content:center}
+.hero .eyebrow{color:#98ddc5}.hero .pool-toggle{margin-top:15px}
+.pack-stage{width:min(460px,100%);height:335px;display:grid;place-items:center;align-self:center;position:relative;isolation:isolate}
+.pack-stage::before{content:"";position:absolute;width:88%;height:54%;border:1px solid #8bdac252;border-radius:50%;transform:rotate(-19deg);box-shadow:0 0 36px #87f8d924,inset 0 0 39px #87f8d91f}
+.pack-stage::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,#c0ffe4 1px,transparent 2px),radial-gradient(circle,#e4c991 1px,transparent 1.6px);background-position:0 0,17px 23px;background-size:47px 53px,71px 79px;opacity:.45;mask-image:radial-gradient(ellipse,#000,transparent 73%);pointer-events:none}
+.foil{color:#fff4cf;width:176px;height:245px;border:0;background:none;padding:0;position:relative;touch-action:pan-y;transform:rotate(-8deg);filter:drop-shadow(0 17px 22px #020a10aa);transition:filter .2s;animation:hover-pack 4s ease-in-out infinite}
+.foil:hover{filter:drop-shadow(0 13px 22px #aefad968)}
+.foil-layer{display:block;position:absolute;inset:18px 0 0;border:1px solid #81c8a0;border-radius:2px 2px 8px 8px;background:linear-gradient(114deg,#d4efb723 13%,#eaffc785 19%,transparent 27%,transparent 72%,#d3f7cb3d 79%,transparent 88%),radial-gradient(circle at 50% 35%,#427c68,#132e30 61%,#102023);box-shadow:inset 0 0 0 6px #172e2d,inset 0 0 0 7px #a6c89d72;overflow:hidden}
+.foil-edge{position:absolute;left:0;right:0;top:0;height:22px;display:block;z-index:2;background:repeating-linear-gradient(90deg,#376050 0 3px,#b6caa3 3px 4px,#294e41 4px 7px);border-bottom:1px dashed #e7e5ad;clip-path:polygon(0 15%,3% 0,6% 15%,9% 0,12% 15%,15% 0,18% 15%,21% 0,24% 15%,27% 0,30% 15%,33% 0,36% 15%,39% 0,42% 15%,45% 0,48% 15%,51% 0,54% 15%,57% 0,60% 15%,63% 0,66% 15%,69% 0,72% 15%,75% 0,78% 15%,81% 0,84% 15%,87% 0,90% 15%,93% 0,96% 15%,100% 0,100% 100%,0 100%)}
+.foil-mark{display:grid;place-items:center;width:85px;height:85px;margin:31px auto 17px;outline:1px solid #d8f0c89a;outline-offset:5px;border:1px solid #e6f6c4;border-radius:14px 39px 14px 39px;transform:rotate(45deg);box-shadow:0 0 24px #afffd384;color:#ffffdf}
+.foil-mark b{font:38px/1 "Songti SC",serif;transform:rotate(-45deg)}
+.foil-layer strong{display:block;font:750 20px/1.2 system-ui;margin-bottom:6px}
+.foil-layer small{font-size:11px;color:#aee1c5;letter-spacing:.08em}
+.open-instruction{color:#c6e8d8;font-size:13px;margin-top:-10px}
+.foil.opening{animation:none;pointer-events:none}
+.foil.opening .foil-edge{animation:tear .54s both cubic-bezier(.2,.85,.35,1)}
+.foil.opening .foil-layer{animation:burst .54s both ease-out}
+.pack-stage.opening::after{animation:sparks .54s both ease-out}
+.results-grid .card{aspect-ratio: .76;min-height:0}
+.results-grid.single .card{min-height:0}
+.results-grid .card.back{border-color:#77ae96;background:linear-gradient(140deg,#386954,#172d2b 54%);box-shadow:inset 0 0 0 5px #15272b}
+.results-grid .card.back .sigil{color:#dff8c4;border-color:#96c2a3}
+.results-grid .card{animation:arrive .34s both ease-out;animation-delay:var(--delay,0ms)}
+.results-grid .card.reveal{animation:foil-flip .48s both ease-out;animation-delay:var(--delay,0ms)}
+.results-grid .card.reveal[data-tier=UR],.results-grid .card.reveal[data-tier=SSR]{animation:foil-flip .48s both ease-out,prism 1.05s both;animation-delay:var(--delay,0ms)}
+@keyframes hover-pack{50%{transform:translateY(-10px) rotate(-5deg)}}
+@keyframes tear{to{transform:translate(106px,-79px) rotate(28deg);opacity:0}}
+@keyframes burst{42%{filter:brightness(1.65)}to{transform:translateY(32px) scale(.87);opacity:0}}
+@keyframes sparks{40%{opacity:.95;transform:scale(1.25)}to{opacity:0;transform:scale(1.6)}}
+@keyframes arrive{from{transform:translateY(22px) scale(.86);opacity:0}to{transform:none;opacity:1}}
+@keyframes foil-flip{from{transform:perspective(440px) rotateY(-90deg);filter:brightness(1.5);opacity:.3}to{transform:none;opacity:1}}
+@keyframes prism{45%{box-shadow:0 0 25px #ffe19cbb,inset 0 0 18px #f9ce79aa}to{box-shadow:none}}
+@media(max-width:690px){.hero{background:none;padding-top:12px}.pack-stage{height:290px}.foil{transform:rotate(-8deg) scale(.88);animation:none}.results-grid .card{aspect-ratio:.79;min-height:118px}}
 </style>
 </head>
 <body>
@@ -135,9 +159,18 @@ main{padding-top:20px}
 <h1>大学抽卡</h1>
 <p class="lead" id="pool-summary"></p>
 <div class="pool-toggle" role="group" aria-label="选择卡池"><button type="button" class="filter" data-pool="national" aria-pressed="true">全国卡池</button><button type="button" class="filter" data-pool="classic" aria-pressed="false">985 / 211</button></div>
-<div class="actions"><button class="action" type="button" data-draw="1">抽一张</button><button class="action primary" type="button" data-draw="10">十连抽</button></div>
 </div>
-<div class="hero-art" id="hero-art" aria-hidden="true"><span class="star">✦</span></div>
+<div class="pack-stage" id="pack-stage">
+<button class="foil" id="foil-pack" type="button" aria-label="点击开包，或向右拖动封口">
+<span class="foil-edge" aria-hidden="true"></span>
+<span class="foil-layer" aria-hidden="true"><span class="foil-mark"><b>学</b></span><strong id="pack-name">全国卡包</strong><small id="pack-count">内含 1 张</small></span>
+</button>
+</div>
+<p class="open-instruction">点击卡包或向右拖动封口</p>
+<div class="actions" role="group" aria-label="选择开包张数">
+<button class="filter" type="button" data-amount="1" aria-pressed="true">单抽</button>
+<button class="filter" type="button" data-amount="10" aria-pressed="false">十连</button>
+</div>
 </div>
 <details class="rules">
 <summary>卡池概率与资料来源</summary>
@@ -150,7 +183,8 @@ main{padding-top:20px}
 <div class="head"><h2 tabindex="-1" id="result-title">翻开卡牌</h2><span id="reveal-status" class="status" role="status"></span></div>
 <div class="grid results-grid" id="result-grid"></div>
 <div class="actions result-actions">
-<button class="action" type="button" id="back">返回</button>
+<button class="action" type="button" id="back">返回卡包</button>
+<button class="action primary" type="button" id="next-card">翻下一张</button>
 <button class="action" type="button" id="open-all">一键全开</button>
 <button class="action primary" type="button" id="again">再抽</button>
 </div>
@@ -387,14 +421,17 @@ function updateRevealStatus() {
   get("reveal-status").textContent = "已翻开 " + open + " / " + batch.length;
   get("open-all").hidden = batch.length === 1;
   get("open-all").disabled = open === batch.length;
-  get("again").disabled = open !== batch.length;
+  get("again").hidden = open !== batch.length;
+  get("next-card").hidden = open === batch.length;
   get("result-title").textContent = open === batch.length ? "抽卡结果" : "翻开卡牌";
 }
-function reveal(index) {
+function reveal(index, delay = 0) {
   const result = batch[index];
   if (result.open) return;
   result.open = true;
-  get("result-grid").children[index].replaceWith(cardFace(result.school, {animated:true, isNew:result.isNew, detailPoolKey:batchPoolKey}));
+  const face = cardFace(result.school, {animated:true, isNew:result.isNew, detailPoolKey:batchPoolKey});
+  face.style.setProperty("--delay", delay + "ms");
+  get("result-grid").children[index].replaceWith(face);
 }
 function startDraw(amount) {
   counts = readCounts() ?? counts;
@@ -415,6 +452,7 @@ function startDraw(amount) {
   grid.replaceChildren(...batch.map((_, index) => {
     const back = node("button", "card back");
     back.type = "button";
+    back.style.setProperty("--delay", index * 30 + "ms");
     back.setAttribute("aria-label", "翻开第 " + (index + 1) + " 张卡");
     back.append(node("span", "sigil", "✦"), node("span", "meta", "翻开"));
     back.addEventListener("click", () => {
@@ -436,7 +474,48 @@ function route() {
   get("collection-nav").setAttribute("aria-current", collection ? "page" : "false");
   if (collection) renderCollection();
 }
-document.querySelectorAll("[data-draw]").forEach(button => button.addEventListener("click", () => startDraw(Number(button.dataset.draw))));
+let amount = 1;
+let opening = false;
+let pointerStart = null;
+const foil = get("foil-pack");
+function openPack() {
+  if (opening) return;
+  opening = true;
+  foil.classList.add("opening");
+  get("pack-stage").classList.add("opening");
+  const complete = () => {
+    startDraw(amount);
+    foil.classList.remove("opening");
+    get("pack-stage").classList.remove("opening");
+    opening = false;
+  };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) complete();
+  else window.setTimeout(complete, 540);
+}
+foil.addEventListener("click", openPack);
+foil.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  pointerStart = event.clientX;
+  foil.setPointerCapture(event.pointerId);
+});
+foil.addEventListener("pointerup", event => {
+  if (pointerStart !== null && event.clientX - pointerStart >= 28) openPack();
+  pointerStart = null;
+});
+foil.addEventListener("pointercancel", () => { pointerStart = null; });
+document.querySelectorAll("[data-amount]").forEach(button => button.addEventListener("click", () => {
+  if (opening) return;
+  amount = Number(button.dataset.amount);
+  get("pack-count").textContent = "内含 " + amount + " 张";
+  document.querySelectorAll("[data-amount]").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+}));
+get("next-card").addEventListener("click", () => {
+  const next = batch.findIndex(result => !result.open);
+  if (next < 0) return;
+  reveal(next);
+  updateRevealStatus();
+  (get("next-card").hidden ? get("again") : get("next-card")).focus();
+});
 document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => {
   filter = button.dataset.filter;
   document.querySelectorAll("[data-filter]").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
@@ -448,17 +527,24 @@ get("level").addEventListener("change", resetCollection);
 get("previous-page").addEventListener("click", () => stepCollection(-1));
 get("next-page").addEventListener("click", () => stepCollection(1));
 document.querySelectorAll("[data-pool]").forEach(button => button.addEventListener("click", () => {
+  if (opening) return;
   poolKey = button.dataset.pool;
+  get("pack-name").textContent = poolKey === "national" ? "全国卡包" : "985 / 211 卡包";
   reflectPool();
 }));
-get("again").addEventListener("click", () => startDraw(batch.length));
+get("again").addEventListener("click", () => {
+  get("results").hidden = true;
+  get("start").hidden = false;
+  foil.focus();
+  openPack();
+});
 get("back").addEventListener("click", () => {
   get("results").hidden = true;
   get("start").hidden = false;
-  get("start").querySelector("button").focus();
+  foil.focus();
 });
 get("open-all").addEventListener("click", () => {
-  batch.forEach((_, index) => reveal(index));
+  batch.forEach((_, index) => reveal(index, index * 45));
   updateRevealStatus();
   get("again").focus();
 });
@@ -476,13 +562,6 @@ window.addEventListener("storage", event => {
   renderSummary();
   if (!get("collection-page").hidden) renderCollection();
 });
-const showcase = ["北京大学","清华大学","浙江大学"];
-get("hero-art").append(...showcase.map((name, index) => {
-  const school = schools.find(school => school.name === name);
-  const preview = node("div", index === 1 ? "preview center" : "preview");
-  preview.append(node("small", "", school.tier.label), createSeal(school), node("span", "", school.name));
-  return preview;
-}));
 const provinces = [...new Set(schools.map(school => school.province))].sort((a,b) => a.localeCompare(b,"zh-CN"));
 for (const province of provinces) {
   const option = node("option", "", province);
